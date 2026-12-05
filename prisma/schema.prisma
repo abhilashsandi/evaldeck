@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// A handbook chunk with its embedding. Searched with pgvector's cosine distance (see lib/vector.ts).
+model Chunk {
+  id         String                     @id
+  documentId String
+  ordinal    Int
+  text       String
+  embedding  Unsupported("vector(256)")?
+
+  @@index([documentId])
+}
+
+model Run {
+  id        String       @id
+  createdAt DateTime     @default(now())
+  suite     String
+  label     String
+  config    Json
+  summary   Json
+  results   CaseResult[]
+}
+
+model CaseResult {
+  id        Int     @id @default(autoincrement())
+  runId     String
+  run       Run     @relation(fields: [runId], references: [id], onDelete: Cascade)
+  caseId    String
+  position  Int
+  passed    Boolean
+  data      Json
+
+  @@unique([runId, caseId])
+}

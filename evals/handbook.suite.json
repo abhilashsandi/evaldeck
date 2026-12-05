@@ -1,0 +1,18 @@
+{
+  "name": "Handbook QA",
+  "description": "Questions employees ask about the Acme handbook. Each case lists facts a correct answer must contain and the documents it should cite.",
+  "cases": [
+    { "id": "pto-accrual", "question": "How many PTO days do I get per year?", "expected_facts": ["18 days"], "expected_docs": ["pto"], "tags": ["pto"] },
+    { "id": "pto-carryover", "question": "Can I roll unused vacation days into next year?", "expected_facts": ["up to 5", "January 1"], "expected_docs": ["pto"], "tags": ["pto"] },
+    { "id": "meal-limit", "question": "What's the daily meal allowance when I'm travelling?", "expected_facts": ["$75"], "expected_docs": ["expenses"], "tags": ["expenses"] },
+    { "id": "home-office", "question": "Will the company pay for a new monitor for my home office?", "expected_facts": ["$500", "once a year"], "expected_docs": ["expenses"], "tags": ["expenses"] },
+    { "id": "lost-laptop", "question": "I lost my laptop at the airport. What do I do?", "expected_facts": ["within one hour", "#security-help"], "expected_docs": ["security"], "tags": ["security"] },
+    { "id": "remote-countries", "question": "Which countries can I work from?", "expected_facts": ["Canada", "Germany"], "expected_docs": ["remote"], "tags": ["remote"] },
+    { "id": "remote-abroad", "question": "Can I work from Spain for two months?", "expected_facts": ["30 days", "People Operations"], "expected_docs": ["remote"], "tags": ["remote", "multi-hop"] },
+    { "id": "prod-access", "question": "When do new engineers get production access?", "expected_facts": ["security training", "manager request"], "expected_docs": ["onboarding"], "tags": ["onboarding"] },
+    { "id": "parental-leave", "question": "How long is parental leave?", "expected_facts": ["16 weeks"], "expected_docs": ["benefits"], "tags": ["benefits"] },
+    { "id": "match", "question": "Does the 401k match vest right away?", "expected_facts": ["4 percent", "immediately"], "expected_docs": ["benefits"], "tags": ["benefits"] },
+    { "id": "laptop-and-mfa", "question": "When does my laptop arrive and what sign-in setup do I need?", "expected_facts": ["five business days", "multi-factor"], "expected_docs": ["onboarding", "security"], "tags": ["multi-hop"] },
+    { "id": "out-of-scope", "question": "What is the stock price today?", "expected_facts": [], "expected_docs": [], "tags": ["refusal"] }
+  ]
+}

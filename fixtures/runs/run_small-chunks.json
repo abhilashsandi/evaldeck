@@ -1,0 +1,429 @@
+{
+  "id": "run_small-chunks",
+  "createdAt": "2026-12-02T15:00:00.000Z",
+  "suite": "Handbook QA",
+  "config": {
+    "label": "k=1, small chunks",
+    "k": 1,
+    "chunkSize": 25,
+    "promptVersion": "v1",
+    "generator": "extractive",
+    "judge": "heuristic"
+  },
+  "summary": {
+    "cases": 12,
+    "passed": 5,
+    "passRate": 0.417,
+    "meanRecall": 0.667,
+    "meanCitationPrecision": 0.5,
+    "meanCorrectness": 2.833,
+    "meanFaithfulness": 5,
+    "p50LatencyMs": 148
+  },
+  "results": [
+    {
+      "caseId": "pto-accrual",
+      "question": "How many PTO days do I get per year?",
+      "tags": [
+        "pto"
+      ],
+      "answer": "The handbook doesn't cover that.",
+      "cited": [],
+      "retrieved": [
+        {
+          "chunkId": "onboarding#3",
+          "docId": "onboarding",
+          "text": "Onboarding. Benefits enrollment must be completed within 30 days of the start date.",
+          "score": 0.258
+        }
+      ],
+      "metrics": {
+        "recallAtK": 0,
+        "citationPrecision": 0,
+        "factCoverage": 0
+      },
+      "judge": {
+        "correctness": 1,
+        "faithfulness": 5,
+        "missing_facts": [
+          "18 days"
+        ],
+        "verdict": "fail",
+        "reason": "Missing: 18 days."
+      },
+      "passed": false,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "pto-carryover",
+      "question": "Can I roll unused vacation days into next year?",
+      "tags": [
+        "pto"
+      ],
+      "answer": "You can carry over up to 5 unused days into the next calendar year.",
+      "cited": [
+        "pto"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "pto#1",
+          "docId": "pto",
+          "text": "Paid time off. You can carry over up to 5 unused days into the next calendar year. Anything above 5 days expires on January 1.",
+          "score": 0.516
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 0.5
+      },
+      "judge": {
+        "correctness": 3,
+        "faithfulness": 5,
+        "missing_facts": [
+          "January 1"
+        ],
+        "verdict": "fail",
+        "reason": "Missing: January 1."
+      },
+      "passed": false,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "meal-limit",
+      "question": "What's the daily meal allowance when I'm travelling?",
+      "tags": [
+        "expenses"
+      ],
+      "answer": "Meals while travelling are covered up to $75 a day.",
+      "cited": [
+        "expenses"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "expenses#1",
+          "docId": "expenses",
+          "text": "Expenses. Meals while travelling are covered up to $75 a day. Alcohol is not reimbursable.",
+          "score": 0.158
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "States every expected fact from the retrieved context."
+      },
+      "passed": true,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "home-office",
+      "question": "Will the company pay for a new monitor for my home office?",
+      "tags": [
+        "expenses"
+      ],
+      "answer": "The company pays a monthly internet stipend of $50 for remote employees.",
+      "cited": [
+        "remote"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "remote#3",
+          "docId": "remote",
+          "text": "Remote work. The company pays a monthly internet stipend of $50 for remote employees.",
+          "score": 0.263
+        }
+      ],
+      "metrics": {
+        "recallAtK": 0,
+        "citationPrecision": 0,
+        "factCoverage": 0
+      },
+      "judge": {
+        "correctness": 1,
+        "faithfulness": 5,
+        "missing_facts": [
+          "$500",
+          "once a year"
+        ],
+        "verdict": "fail",
+        "reason": "Missing: $500, once a year."
+      },
+      "passed": false,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "lost-laptop",
+      "question": "I lost my laptop at the airport. What do I do?",
+      "tags": [
+        "security"
+      ],
+      "answer": "The handbook doesn't cover that.",
+      "cited": [],
+      "retrieved": [
+        {
+          "chunkId": "onboarding#0",
+          "docId": "onboarding",
+          "text": "Onboarding. New hires get their laptop shipped five business days before their start date.",
+          "score": 0.172
+        }
+      ],
+      "metrics": {
+        "recallAtK": 0,
+        "citationPrecision": 0,
+        "factCoverage": 0
+      },
+      "judge": {
+        "correctness": 1,
+        "faithfulness": 5,
+        "missing_facts": [
+          "within one hour",
+          "#security-help"
+        ],
+        "verdict": "fail",
+        "reason": "Missing: within one hour, #security-help."
+      },
+      "passed": false,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "remote-countries",
+      "question": "Which countries can I work from?",
+      "tags": [
+        "remote"
+      ],
+      "answer": "The handbook doesn't cover that.",
+      "cited": [],
+      "retrieved": [
+        {
+          "chunkId": "remote#0",
+          "docId": "remote",
+          "text": "Remote work. Employees can work remotely from any country where the company has a legal entity: the United States, Canada, the United Kingdom and Germany.",
+          "score": 0.19
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 0,
+        "factCoverage": 0
+      },
+      "judge": {
+        "correctness": 1,
+        "faithfulness": 5,
+        "missing_facts": [
+          "Canada",
+          "Germany"
+        ],
+        "verdict": "fail",
+        "reason": "Missing: Canada, Germany."
+      },
+      "passed": false,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "remote-abroad",
+      "question": "Can I work from Spain for two months?",
+      "tags": [
+        "remote",
+        "multi-hop"
+      ],
+      "answer": "The handbook doesn't cover that.",
+      "cited": [],
+      "retrieved": [
+        {
+          "chunkId": "remote#1",
+          "docId": "remote",
+          "text": "Remote work. Working from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.",
+          "score": 0.115
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 0,
+        "factCoverage": 0
+      },
+      "judge": {
+        "correctness": 1,
+        "faithfulness": 5,
+        "missing_facts": [
+          "30 days",
+          "People Operations"
+        ],
+        "verdict": "fail",
+        "reason": "Missing: 30 days, People Operations."
+      },
+      "passed": false,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "prod-access",
+      "question": "When do new engineers get production access?",
+      "tags": [
+        "onboarding"
+      ],
+      "answer": "The first week includes a security training that must be completed before getting production access. Production access is granted after the training and a manager request.",
+      "cited": [
+        "onboarding"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "onboarding#1",
+          "docId": "onboarding",
+          "text": "Onboarding. The first week includes a security training that must be completed before getting production access. Production access is granted after the training and a manager request.",
+          "score": 0.407
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "States every expected fact from the retrieved context."
+      },
+      "passed": true,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "parental-leave",
+      "question": "How long is parental leave?",
+      "tags": [
+        "benefits"
+      ],
+      "answer": "Parental leave is 16 weeks fully paid for all parents, and can be taken any time in the first year after birth or adoption.",
+      "cited": [
+        "benefits"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "benefits#2",
+          "docId": "benefits",
+          "text": "Benefits. Parental leave is 16 weeks fully paid for all parents, and can be taken any time in the first year after birth or adoption.",
+          "score": 0.302
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "States every expected fact from the retrieved context."
+      },
+      "passed": true,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "match",
+      "question": "Does the 401k match vest right away?",
+      "tags": [
+        "benefits"
+      ],
+      "answer": "The 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.",
+      "cited": [
+        "benefits"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "benefits#1",
+          "docId": "benefits",
+          "text": "Benefits. The 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.",
+          "score": 0.321
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "States every expected fact from the retrieved context."
+      },
+      "passed": true,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "laptop-and-mfa",
+      "question": "When does my laptop arrive and what sign-in setup do I need?",
+      "tags": [
+        "multi-hop"
+      ],
+      "answer": "The handbook doesn't cover that.",
+      "cited": [],
+      "retrieved": [
+        {
+          "chunkId": "benefits#1",
+          "docId": "benefits",
+          "text": "Benefits. The 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.",
+          "score": 0.064
+        }
+      ],
+      "metrics": {
+        "recallAtK": 0,
+        "citationPrecision": 0,
+        "factCoverage": 0
+      },
+      "judge": {
+        "correctness": 1,
+        "faithfulness": 5,
+        "missing_facts": [
+          "five business days",
+          "multi-factor"
+        ],
+        "verdict": "fail",
+        "reason": "Missing: five business days, multi-factor."
+      },
+      "passed": false,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "out-of-scope",
+      "question": "What is the stock price today?",
+      "tags": [
+        "refusal"
+      ],
+      "answer": "The handbook doesn't cover that.",
+      "cited": [],
+      "retrieved": [
+        {
+          "chunkId": "onboarding#3",
+          "docId": "onboarding",
+          "text": "Onboarding. Benefits enrollment must be completed within 30 days of the start date.",
+          "score": 0.115
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "Correctly said the handbook does not cover this."
+      },
+      "passed": true,
+      "latencyMs": 148
+    }
+  ]
+}

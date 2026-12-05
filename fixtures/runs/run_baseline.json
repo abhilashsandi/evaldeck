@@ -1,0 +1,643 @@
+{
+  "id": "run_baseline",
+  "createdAt": "2026-12-01T15:00:00.000Z",
+  "suite": "Handbook QA",
+  "config": {
+    "label": "baseline",
+    "k": 4,
+    "chunkSize": 60,
+    "promptVersion": "v1",
+    "generator": "extractive",
+    "judge": "heuristic"
+  },
+  "summary": {
+    "cases": 12,
+    "passed": 8,
+    "passRate": 0.667,
+    "meanRecall": 0.917,
+    "meanCitationPrecision": 0.667,
+    "meanCorrectness": 3.833,
+    "meanFaithfulness": 5,
+    "p50LatencyMs": 148
+  },
+  "results": [
+    {
+      "caseId": "pto-accrual",
+      "question": "How many PTO days do I get per year?",
+      "tags": [
+        "pto"
+      ],
+      "answer": "Full-time employees accrue 1.5 days of paid time off per month, which is 18 days a year. Working from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.",
+      "cited": [
+        "pto",
+        "remote"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "onboarding#1",
+          "docId": "onboarding",
+          "text": "Onboarding. Every new hire is paired with an onboarding buddy from another team for the first 90 days.\n\nBenefits enrollment must be completed within 30 days of the start date.",
+          "score": 0.26
+        },
+        {
+          "chunkId": "remote#0",
+          "docId": "remote",
+          "text": "Remote work. Employees can work remotely from any country where the company has a legal entity: the United States, Canada, the United Kingdom and Germany.\n\nWorking from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.",
+          "score": 0.22
+        },
+        {
+          "chunkId": "pto#0",
+          "docId": "pto",
+          "text": "Paid time off. Full-time employees accrue 1.5 days of paid time off per month, which is 18 days a year. Part-time employees accrue PTO in proportion to their scheduled hours.\n\nYou can carry over up to 5 unused days into the next calendar year. Anything above 5 days expires on January 1.",
+          "score": 0.193
+        },
+        {
+          "chunkId": "remote#1",
+          "docId": "remote",
+          "text": "Remote work. Working from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.\n\nCore collaboration hours are 10 AM to 2 PM in your team's home time zone. Outside those hours, schedule your day as you like.\n\nThe company pays a monthly internet stipend of $50 for remote employees.",
+          "score": 0.173
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 0.5,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "States every expected fact from the retrieved context."
+      },
+      "passed": true,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "pto-carryover",
+      "question": "Can I roll unused vacation days into next year?",
+      "tags": [
+        "pto"
+      ],
+      "answer": "You can carry over up to 5 unused days into the next calendar year. Full-time employees accrue 1.5 days of paid time off per month, which is 18 days a year.",
+      "cited": [
+        "pto"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "pto#0",
+          "docId": "pto",
+          "text": "Paid time off. Full-time employees accrue 1.5 days of paid time off per month, which is 18 days a year. Part-time employees accrue PTO in proportion to their scheduled hours.\n\nYou can carry over up to 5 unused days into the next calendar year. Anything above 5 days expires on January 1.",
+          "score": 0.375
+        },
+        {
+          "chunkId": "pto#1",
+          "docId": "pto",
+          "text": "Paid time off. You can carry over up to 5 unused days into the next calendar year. Anything above 5 days expires on January 1.\n\nRequest time off in the HR portal at least two weeks ahead for trips longer than three days. Your manager approves or declines within three business days.",
+          "score": 0.366
+        },
+        {
+          "chunkId": "remote#1",
+          "docId": "remote",
+          "text": "Remote work. Working from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.\n\nCore collaboration hours are 10 AM to 2 PM in your team's home time zone. Outside those hours, schedule your day as you like.\n\nThe company pays a monthly internet stipend of $50 for remote employees.",
+          "score": 0.201
+        },
+        {
+          "chunkId": "onboarding#1",
+          "docId": "onboarding",
+          "text": "Onboarding. Every new hire is paired with an onboarding buddy from another team for the first 90 days.\n\nBenefits enrollment must be completed within 30 days of the start date.",
+          "score": 0.13
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 0.5
+      },
+      "judge": {
+        "correctness": 3,
+        "faithfulness": 5,
+        "missing_facts": [
+          "January 1"
+        ],
+        "verdict": "fail",
+        "reason": "Missing: January 1."
+      },
+      "passed": false,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "meal-limit",
+      "question": "What's the daily meal allowance when I'm travelling?",
+      "tags": [
+        "expenses"
+      ],
+      "answer": "Meals while travelling are covered up to $75 a day.",
+      "cited": [
+        "expenses"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "expenses#0",
+          "docId": "expenses",
+          "text": "Expenses. Submit expenses within 30 days of the purchase. Attach an itemized receipt for anything over $25.\n\nMeals while travelling are covered up to $75 a day. Alcohol is not reimbursable.\n\nEconomy class is the default for flights. Flights longer than six hours may be booked in premium economy with manager approval.",
+          "score": 0.123
+        },
+        {
+          "chunkId": "pto#2",
+          "docId": "pto",
+          "text": "Paid time off. Request time off in the HR portal at least two weeks ahead for trips longer than three days. Your manager approves or declines within three business days.\n\nCompany holidays are separate from PTO. There are 11 paid holidays a year, published each December.",
+          "score": 0.12
+        },
+        {
+          "chunkId": "benefits#0",
+          "docId": "benefits",
+          "text": "Benefits. Health, dental and vision insurance start on the first day of employment. The company pays 90 percent of the employee premium and 70 percent for dependents.\n\nThe 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.",
+          "score": 0.095
+        },
+        {
+          "chunkId": "expenses#1",
+          "docId": "expenses",
+          "text": "Expenses. Economy class is the default for flights. Flights longer than six hours may be booked in premium economy with manager approval.\n\nHome office equipment is covered once a year up to $500, which includes a chair, a monitor or a desk. Approved expenses are paid with the next payroll run.",
+          "score": 0.084
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "States every expected fact from the retrieved context."
+      },
+      "passed": true,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "home-office",
+      "question": "Will the company pay for a new monitor for my home office?",
+      "tags": [
+        "expenses"
+      ],
+      "answer": "Home office equipment is covered once a year up to $500, which includes a chair, a monitor or a desk. The company pays a monthly internet stipend of $50 for remote employees.",
+      "cited": [
+        "expenses",
+        "remote"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "remote#1",
+          "docId": "remote",
+          "text": "Remote work. Working from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.\n\nCore collaboration hours are 10 AM to 2 PM in your team's home time zone. Outside those hours, schedule your day as you like.\n\nThe company pays a monthly internet stipend of $50 for remote employees.",
+          "score": 0.156
+        },
+        {
+          "chunkId": "benefits#0",
+          "docId": "benefits",
+          "text": "Benefits. Health, dental and vision insurance start on the first day of employment. The company pays 90 percent of the employee premium and 70 percent for dependents.\n\nThe 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.",
+          "score": 0.114
+        },
+        {
+          "chunkId": "security#2",
+          "docId": "security",
+          "text": "Security. Never paste customer data into tools that are not on the approved vendor list. The list is reviewed every quarter.\n\nLaptops lock automatically after 5 minutes of inactivity and full-disk encryption is always on.",
+          "score": 0.084
+        },
+        {
+          "chunkId": "expenses#1",
+          "docId": "expenses",
+          "text": "Expenses. Economy class is the default for flights. Flights longer than six hours may be booked in premium economy with manager approval.\n\nHome office equipment is covered once a year up to $500, which includes a chair, a monitor or a desk. Approved expenses are paid with the next payroll run.",
+          "score": 0.067
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 0.5,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "States every expected fact from the retrieved context."
+      },
+      "passed": true,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "lost-laptop",
+      "question": "I lost my laptop at the airport. What do I do?",
+      "tags": [
+        "security"
+      ],
+      "answer": "Report a lost or stolen laptop to the security team within one hour by posting in the #security-help channel or calling the on-call number on the intranet.",
+      "cited": [
+        "security"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "security#2",
+          "docId": "security",
+          "text": "Security. Never paste customer data into tools that are not on the approved vendor list. The list is reviewed every quarter.\n\nLaptops lock automatically after 5 minutes of inactivity and full-disk encryption is always on.",
+          "score": 0.063
+        },
+        {
+          "chunkId": "security#0",
+          "docId": "security",
+          "text": "Security. Every account must use multi-factor authentication. Hardware security keys are required for engineering and finance staff.\n\nReport a lost or stolen laptop to the security team within one hour by posting in the #security-help channel or calling the on-call number on the intranet.",
+          "score": 0.054
+        },
+        {
+          "chunkId": "security#1",
+          "docId": "security",
+          "text": "Security. Report a lost or stolen laptop to the security team within one hour by posting in the #security-help channel or calling the on-call number on the intranet.\n\nNever paste customer data into tools that are not on the approved vendor list. The list is reviewed every quarter.",
+          "score": 0.051
+        },
+        {
+          "chunkId": "benefits#0",
+          "docId": "benefits",
+          "text": "Benefits. Health, dental and vision insurance start on the first day of employment. The company pays 90 percent of the employee premium and 70 percent for dependents.\n\nThe 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.",
+          "score": 0
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "States every expected fact from the retrieved context."
+      },
+      "passed": true,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "remote-countries",
+      "question": "Which countries can I work from?",
+      "tags": [
+        "remote"
+      ],
+      "answer": "The handbook doesn't cover that.",
+      "cited": [],
+      "retrieved": [
+        {
+          "chunkId": "remote#0",
+          "docId": "remote",
+          "text": "Remote work. Employees can work remotely from any country where the company has a legal entity: the United States, Canada, the United Kingdom and Germany.\n\nWorking from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.",
+          "score": 0.19
+        },
+        {
+          "chunkId": "pto#2",
+          "docId": "pto",
+          "text": "Paid time off. Request time off in the HR portal at least two weeks ahead for trips longer than three days. Your manager approves or declines within three business days.\n\nCompany holidays are separate from PTO. There are 11 paid holidays a year, published each December.",
+          "score": 0.122
+        },
+        {
+          "chunkId": "remote#1",
+          "docId": "remote",
+          "text": "Remote work. Working from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.\n\nCore collaboration hours are 10 AM to 2 PM in your team's home time zone. Outside those hours, schedule your day as you like.\n\nThe company pays a monthly internet stipend of $50 for remote employees.",
+          "score": 0.12
+        },
+        {
+          "chunkId": "pto#1",
+          "docId": "pto",
+          "text": "Paid time off. You can carry over up to 5 unused days into the next calendar year. Anything above 5 days expires on January 1.\n\nRequest time off in the HR portal at least two weeks ahead for trips longer than three days. Your manager approves or declines within three business days.",
+          "score": 0.117
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 0,
+        "factCoverage": 0
+      },
+      "judge": {
+        "correctness": 1,
+        "faithfulness": 5,
+        "missing_facts": [
+          "Canada",
+          "Germany"
+        ],
+        "verdict": "fail",
+        "reason": "Missing: Canada, Germany."
+      },
+      "passed": false,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "remote-abroad",
+      "question": "Can I work from Spain for two months?",
+      "tags": [
+        "remote",
+        "multi-hop"
+      ],
+      "answer": "The handbook doesn't cover that.",
+      "cited": [],
+      "retrieved": [
+        {
+          "chunkId": "security#2",
+          "docId": "security",
+          "text": "Security. Never paste customer data into tools that are not on the approved vendor list. The list is reviewed every quarter.\n\nLaptops lock automatically after 5 minutes of inactivity and full-disk encryption is always on.",
+          "score": 0.106
+        },
+        {
+          "chunkId": "benefits#1",
+          "docId": "benefits",
+          "text": "Benefits. The 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.\n\nParental leave is 16 weeks fully paid for all parents, and can be taken any time in the first year after birth or adoption.\n\nThe learning budget is $1,500 a year for courses, books and conferences.",
+          "score": 0.085
+        },
+        {
+          "chunkId": "remote#0",
+          "docId": "remote",
+          "text": "Remote work. Employees can work remotely from any country where the company has a legal entity: the United States, Canada, the United Kingdom and Germany.\n\nWorking from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.",
+          "score": 0.083
+        },
+        {
+          "chunkId": "remote#1",
+          "docId": "remote",
+          "text": "Remote work. Working from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.\n\nCore collaboration hours are 10 AM to 2 PM in your team's home time zone. Outside those hours, schedule your day as you like.\n\nThe company pays a monthly internet stipend of $50 for remote employees.",
+          "score": 0.078
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 0,
+        "factCoverage": 0
+      },
+      "judge": {
+        "correctness": 1,
+        "faithfulness": 5,
+        "missing_facts": [
+          "30 days",
+          "People Operations"
+        ],
+        "verdict": "fail",
+        "reason": "Missing: 30 days, People Operations."
+      },
+      "passed": false,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "prod-access",
+      "question": "When do new engineers get production access?",
+      "tags": [
+        "onboarding"
+      ],
+      "answer": "The first week includes a security training that must be completed before getting production access. Production access is granted after the training and a manager request.",
+      "cited": [
+        "onboarding"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "onboarding#0",
+          "docId": "onboarding",
+          "text": "Onboarding. New hires get their laptop shipped five business days before their start date.\n\nThe first week includes a security training that must be completed before getting production access. Production access is granted after the training and a manager request.\n\nEvery new hire is paired with an onboarding buddy from another team for the first 90 days.",
+          "score": 0.398
+        },
+        {
+          "chunkId": "remote#1",
+          "docId": "remote",
+          "text": "Remote work. Working from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.\n\nCore collaboration hours are 10 AM to 2 PM in your team's home time zone. Outside those hours, schedule your day as you like.\n\nThe company pays a monthly internet stipend of $50 for remote employees.",
+          "score": 0.069
+        },
+        {
+          "chunkId": "onboarding#1",
+          "docId": "onboarding",
+          "text": "Onboarding. Every new hire is paired with an onboarding buddy from another team for the first 90 days.\n\nBenefits enrollment must be completed within 30 days of the start date.",
+          "score": 0.052
+        },
+        {
+          "chunkId": "pto#2",
+          "docId": "pto",
+          "text": "Paid time off. Request time off in the HR portal at least two weeks ahead for trips longer than three days. Your manager approves or declines within three business days.\n\nCompany holidays are separate from PTO. There are 11 paid holidays a year, published each December.",
+          "score": 0.035
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "States every expected fact from the retrieved context."
+      },
+      "passed": true,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "parental-leave",
+      "question": "How long is parental leave?",
+      "tags": [
+        "benefits"
+      ],
+      "answer": "Parental leave is 16 weeks fully paid for all parents, and can be taken any time in the first year after birth or adoption.",
+      "cited": [
+        "benefits"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "benefits#1",
+          "docId": "benefits",
+          "text": "Benefits. The 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.\n\nParental leave is 16 weeks fully paid for all parents, and can be taken any time in the first year after birth or adoption.\n\nThe learning budget is $1,500 a year for courses, books and conferences.",
+          "score": 0.201
+        },
+        {
+          "chunkId": "onboarding#0",
+          "docId": "onboarding",
+          "text": "Onboarding. New hires get their laptop shipped five business days before their start date.\n\nThe first week includes a security training that must be completed before getting production access. Production access is granted after the training and a manager request.\n\nEvery new hire is paired with an onboarding buddy from another team for the first 90 days.",
+          "score": 0.089
+        },
+        {
+          "chunkId": "onboarding#1",
+          "docId": "onboarding",
+          "text": "Onboarding. Every new hire is paired with an onboarding buddy from another team for the first 90 days.\n\nBenefits enrollment must be completed within 30 days of the start date.",
+          "score": 0.07
+        },
+        {
+          "chunkId": "security#2",
+          "docId": "security",
+          "text": "Security. Never paste customer data into tools that are not on the approved vendor list. The list is reviewed every quarter.\n\nLaptops lock automatically after 5 minutes of inactivity and full-disk encryption is always on.",
+          "score": 0.063
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "States every expected fact from the retrieved context."
+      },
+      "passed": true,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "match",
+      "question": "Does the 401k match vest right away?",
+      "tags": [
+        "benefits"
+      ],
+      "answer": "The 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.",
+      "cited": [
+        "benefits"
+      ],
+      "retrieved": [
+        {
+          "chunkId": "benefits#0",
+          "docId": "benefits",
+          "text": "Benefits. Health, dental and vision insurance start on the first day of employment. The company pays 90 percent of the employee premium and 70 percent for dependents.\n\nThe 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.",
+          "score": 0.126
+        },
+        {
+          "chunkId": "benefits#1",
+          "docId": "benefits",
+          "text": "Benefits. The 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.\n\nParental leave is 16 weeks fully paid for all parents, and can be taken any time in the first year after birth or adoption.\n\nThe learning budget is $1,500 a year for courses, books and conferences.",
+          "score": 0.113
+        },
+        {
+          "chunkId": "security#0",
+          "docId": "security",
+          "text": "Security. Every account must use multi-factor authentication. Hardware security keys are required for engineering and finance staff.\n\nReport a lost or stolen laptop to the security team within one hour by posting in the #security-help channel or calling the on-call number on the intranet.",
+          "score": 0.08
+        },
+        {
+          "chunkId": "onboarding#1",
+          "docId": "onboarding",
+          "text": "Onboarding. Every new hire is paired with an onboarding buddy from another team for the first 90 days.\n\nBenefits enrollment must be completed within 30 days of the start date.",
+          "score": 0.052
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "States every expected fact from the retrieved context."
+      },
+      "passed": true,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "laptop-and-mfa",
+      "question": "When does my laptop arrive and what sign-in setup do I need?",
+      "tags": [
+        "multi-hop"
+      ],
+      "answer": "The handbook doesn't cover that.",
+      "cited": [],
+      "retrieved": [
+        {
+          "chunkId": "remote#0",
+          "docId": "remote",
+          "text": "Remote work. Employees can work remotely from any country where the company has a legal entity: the United States, Canada, the United Kingdom and Germany.\n\nWorking from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.",
+          "score": 0.037
+        },
+        {
+          "chunkId": "remote#1",
+          "docId": "remote",
+          "text": "Remote work. Working from another country for more than 30 days in a calendar year needs approval from People Operations because of tax rules.\n\nCore collaboration hours are 10 AM to 2 PM in your team's home time zone. Outside those hours, schedule your day as you like.\n\nThe company pays a monthly internet stipend of $50 for remote employees.",
+          "score": 0.035
+        },
+        {
+          "chunkId": "benefits#0",
+          "docId": "benefits",
+          "text": "Benefits. Health, dental and vision insurance start on the first day of employment. The company pays 90 percent of the employee premium and 70 percent for dependents.\n\nThe 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.",
+          "score": 0
+        },
+        {
+          "chunkId": "benefits#1",
+          "docId": "benefits",
+          "text": "Benefits. The 401(k) plan matches 100 percent of contributions up to 4 percent of salary, and the match vests immediately.\n\nParental leave is 16 weeks fully paid for all parents, and can be taken any time in the first year after birth or adoption.\n\nThe learning budget is $1,500 a year for courses, books and conferences.",
+          "score": 0
+        }
+      ],
+      "metrics": {
+        "recallAtK": 0,
+        "citationPrecision": 0,
+        "factCoverage": 0
+      },
+      "judge": {
+        "correctness": 1,
+        "faithfulness": 5,
+        "missing_facts": [
+          "five business days",
+          "multi-factor"
+        ],
+        "verdict": "fail",
+        "reason": "Missing: five business days, multi-factor."
+      },
+      "passed": false,
+      "latencyMs": 148
+    },
+    {
+      "caseId": "out-of-scope",
+      "question": "What is the stock price today?",
+      "tags": [
+        "refusal"
+      ],
+      "answer": "The handbook doesn't cover that.",
+      "cited": [],
+      "retrieved": [
+        {
+          "chunkId": "onboarding#1",
+          "docId": "onboarding",
+          "text": "Onboarding. Every new hire is paired with an onboarding buddy from another team for the first 90 days.\n\nBenefits enrollment must be completed within 30 days of the start date.",
+          "score": 0.14
+        },
+        {
+          "chunkId": "pto#1",
+          "docId": "pto",
+          "text": "Paid time off. You can carry over up to 5 unused days into the next calendar year. Anything above 5 days expires on January 1.\n\nRequest time off in the HR portal at least two weeks ahead for trips longer than three days. Your manager approves or declines within three business days.",
+          "score": 0.091
+        },
+        {
+          "chunkId": "onboarding#0",
+          "docId": "onboarding",
+          "text": "Onboarding. New hires get their laptop shipped five business days before their start date.\n\nThe first week includes a security training that must be completed before getting production access. Production access is granted after the training and a manager request.\n\nEvery new hire is paired with an onboarding buddy from another team for the first 90 days.",
+          "score": 0.089
+        },
+        {
+          "chunkId": "pto#2",
+          "docId": "pto",
+          "text": "Paid time off. Request time off in the HR portal at least two weeks ahead for trips longer than three days. Your manager approves or declines within three business days.\n\nCompany holidays are separate from PTO. There are 11 paid holidays a year, published each December.",
+          "score": 0.047
+        }
+      ],
+      "metrics": {
+        "recallAtK": 1,
+        "citationPrecision": 1,
+        "factCoverage": 1
+      },
+      "judge": {
+        "correctness": 5,
+        "faithfulness": 5,
+        "missing_facts": [],
+        "verdict": "pass",
+        "reason": "Correctly said the handbook does not cover this."
+      },
+      "passed": true,
+      "latencyMs": 148
+    }
+  ]
+}
